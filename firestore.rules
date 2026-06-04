@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Allow authenticated users to read/write all collections
+    // This covers tournaments, teams, players, fixtures, live_scores,
+    // sponsors, templates, and users.
+
+    match /users/{userId} {
+      allow read, write: if request.auth != null;
+    }
+
+    match /tournaments/{docId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    match /teams/{docId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    match /players/{docId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    match /fixtures/{docId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    match /live_scores/{docId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    match /sponsors/{docId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    match /templates/{docId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+}

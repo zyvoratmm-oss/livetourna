@@ -1,0 +1,450 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   CSS CUSTOM PROPERTIES — FROST NEON (light, default)
+   ============================================================ */
+:root {
+  --bg-primary: #F4F7FB;
+  --bg-secondary: #EBF0F8;
+  --bg-card: #FFFFFF;
+  --bg-card-alt: rgba(255,255,255,0.8);
+  --bg-sidebar: rgba(255,255,255,0.97);
+  --bg-topbar: rgba(244,247,251,0.92);
+  --bg-input: rgba(0,0,0,0.03);
+  --bg-input-select: rgba(244,247,251,0.9);
+  --bg-hover: rgba(0,0,0,0.04);
+  --bg-active: rgba(0,217,255,0.08);
+  --bg-overlay-pattern: rgba(0,0,0,0.015);
+
+  --border-color: rgba(0,0,0,0.07);
+  --border-sidebar: rgba(0,0,0,0.07);
+  --border-input: rgba(0,0,0,0.1);
+  --border-input-focus: rgba(0,217,255,0.6);
+  --border-card: rgba(0,0,0,0.06);
+  --border-neon: rgba(0,217,255,0.35);
+
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-muted: #4B5563;
+  --text-placeholder: rgba(17,24,39,0.35);
+  --text-on-accent: #000000;
+
+  --accent-cyan: #0284c7;
+  --accent-blue: #1d4ed8;
+  --accent-green: #16a34a;
+  --accent-red: #dc2626;
+  --accent-gold: #d97706;
+
+  --shadow-card: 0 4px 20px rgba(0,0,0,0.05);
+  --shadow-card-hover: 0 8px 25px rgba(0,0,0,0.1);
+  --shadow-glass: 0 4px 20px rgba(0,0,0,0.05);
+  --shadow-neon-cyan: 0 0 12px rgba(0,217,255,0.2);
+  --shadow-sidebar-toggle: rgba(0,0,0,0.12);
+
+  --glass-bg: rgba(255,255,255,0.85);
+  --glass-bg-dark: rgba(255,255,255,0.7);
+  --glass-border: rgba(0,0,0,0.07);
+  --glass-inset: rgba(255,255,255,0.6);
+
+  --scrollbar-track: rgba(0,0,0,0.03);
+  --scrollbar-thumb: rgba(0,0,0,0.15);
+  --scrollbar-thumb-hover: rgba(0,0,0,0.25);
+
+  --sidebar-item-text: rgba(17,24,39,0.5);
+  --sidebar-item-hover-bg: rgba(0,217,255,0.06);
+  --sidebar-item-hover-text: rgba(17,24,39,0.9);
+  --sidebar-item-active-bg: rgba(0,217,255,0.1);
+  --sidebar-item-active-text: #0369a1;
+  --sidebar-item-active-border: rgba(0,217,255,0.3);
+  --sidebar-item-active-shadow: 0 0 12px rgba(0,217,255,0.08);
+
+  --logo-text: #111827;
+  --logo-sub: #0369a1;
+
+  --btn-neon-bg: linear-gradient(135deg, rgba(2,132,199,0.1), rgba(2,132,199,0.05));
+  --btn-neon-border: rgba(2,132,199,0.4);
+  --btn-neon-text: #0369a1;
+  --btn-neon-hover-shadow: 0 0 15px rgba(0,217,255,0.25);
+  --btn-ghost-border: rgba(0,0,0,0.12);
+  --btn-ghost-text: rgba(17,24,39,0.65);
+  --btn-ghost-hover-text: #111827;
+  --btn-ghost-hover-border: rgba(0,0,0,0.2);
+
+  --live-dot-color: #EF4444;
+  --radial-accent-1: rgba(0,217,255,0.04);
+  --radial-accent-2: rgba(37,99,235,0.03);
+
+  color-scheme: light;
+}
+
+/* ============================================================
+   CSS CUSTOM PROPERTIES — DARK NEON
+   ============================================================ */
+.dark {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #0d1117;
+  --bg-card: rgba(13,17,23,0.8);
+  --bg-card-alt: rgba(0,0,0,0.4);
+  --bg-sidebar: rgba(8,8,16,0.95);
+  --bg-topbar: rgba(8,8,16,0.85);
+  --bg-input: rgba(255,255,255,0.04);
+  --bg-input-select: rgba(10,10,20,0.8);
+  --bg-hover: rgba(255,255,255,0.05);
+  --bg-active: rgba(0,212,255,0.15);
+  --bg-overlay-pattern: rgba(255,255,255,0.01);
+
+  --border-color: rgba(255,255,255,0.06);
+  --border-sidebar: rgba(0,212,255,0.12);
+  --border-input: rgba(255,255,255,0.1);
+  --border-input-focus: rgba(0,212,255,0.5);
+  --border-card: rgba(255,255,255,0.07);
+  --border-neon: rgba(0,212,255,0.4);
+
+  --text-primary: #e2e8f0;
+  --text-secondary: rgba(226,232,240,0.6);
+  --text-muted: rgba(255,255,255,0.4);
+  --text-placeholder: rgba(255,255,255,0.25);
+  --text-on-accent: #000000;
+
+  --accent-cyan: #00d4ff;
+  --accent-blue: #2563EB;
+  --accent-green: #39ff14;
+  --accent-red: #ff0040;
+  --accent-gold: #ffd700;
+
+  --shadow-card: 0 8px 32px rgba(0,0,0,0.4);
+  --shadow-card-hover: 0 12px 40px rgba(0,0,0,0.5);
+  --shadow-glass: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+  --shadow-neon-cyan: 0 0 20px rgba(0,212,255,0.3);
+  --shadow-sidebar-toggle: rgba(0,212,255,0.3);
+
+  --glass-bg: rgba(255,255,255,0.04);
+  --glass-bg-dark: rgba(0,0,0,0.4);
+  --glass-border: rgba(255,255,255,0.08);
+  --glass-inset: rgba(255,255,255,0.05);
+
+  --scrollbar-track: rgba(255,255,255,0.03);
+  --scrollbar-thumb: rgba(0,212,255,0.3);
+  --scrollbar-thumb-hover: rgba(0,212,255,0.6);
+
+  --sidebar-item-text: rgba(255,255,255,0.5);
+  --sidebar-item-hover-bg: rgba(0,212,255,0.08);
+  --sidebar-item-hover-text: rgba(255,255,255,0.9);
+  --sidebar-item-active-bg: rgba(0,212,255,0.15);
+  --sidebar-item-active-text: #00d4ff;
+  --sidebar-item-active-border: rgba(0,212,255,0.25);
+  --sidebar-item-active-shadow: 0 0 15px rgba(0,212,255,0.1);
+
+  --logo-text: #ffffff;
+  --logo-sub: #00d4ff;
+
+  --btn-neon-bg: linear-gradient(135deg, rgba(0,212,255,0.2), rgba(0,255,234,0.1));
+  --btn-neon-border: rgba(0,212,255,0.5);
+  --btn-neon-text: #00d4ff;
+  --btn-neon-hover-shadow: 0 0 25px rgba(0,212,255,0.4);
+  --btn-ghost-border: rgba(255,255,255,0.15);
+  --btn-ghost-text: rgba(255,255,255,0.7);
+  --btn-ghost-hover-text: #ffffff;
+  --btn-ghost-hover-border: rgba(255,255,255,0.3);
+
+  --live-dot-color: #ff0040;
+  --radial-accent-1: rgba(0,212,255,0.04);
+  --radial-accent-2: rgba(0,255,234,0.03);
+
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    transition: color-scheme 0.3s ease;
+  }
+
+  body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.2s ease;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    box-shadow: var(--shadow-glass);
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .glass-card-dark {
+    background: var(--glass-bg-dark);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--shadow-card);
+    transition: background 0.3s ease, border-color 0.3s ease;
+  }
+
+  .neon-border-blue {
+    border: 1px solid rgba(0, 212, 255, 0.4);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.15), inset 0 0 20px rgba(0, 212, 255, 0.03);
+  }
+
+  .neon-border-cyan {
+    border: 1px solid rgba(0, 255, 234, 0.4);
+    box-shadow: 0 0 20px rgba(0, 255, 234, 0.15), inset 0 0 20px rgba(0, 255, 234, 0.03);
+  }
+
+  .neon-border-gold {
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.15), inset 0 0 20px rgba(255, 215, 0, 0.03);
+  }
+
+  .neon-text-blue {
+    color: var(--accent-cyan);
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.35);
+  }
+
+  .neon-text-cyan {
+    color: #00ffea;
+    text-shadow: 0 0 10px rgba(0, 255, 234, 0.35);
+  }
+
+  .neon-text-gold {
+    color: var(--accent-gold);
+    text-shadow: 0 0 10px rgba(255, 180, 0, 0.35);
+  }
+
+  .btn-neon {
+    background: var(--btn-neon-bg);
+    border: 1px solid var(--btn-neon-border);
+    color: var(--btn-neon-text);
+    padding: 0.5rem 1.5rem;
+    border-radius: 8px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-neon:hover {
+    box-shadow: var(--btn-neon-hover-shadow);
+    transform: scale(1.02);
+  }
+
+  .score-number {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+  }
+
+  .title-font {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+  }
+
+  .data-font {
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--live-dot-color);
+    border-radius: 50%;
+    animation: blinkDot 1.5s ease-in-out infinite;
+    box-shadow: 0 0 8px var(--live-dot-color);
+  }
+
+  .overlay-transparent {
+    background: transparent !important;
+  }
+
+  .sport-badge {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .angular-cut {
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 1rem;
+    border-radius: 10px;
+    transition: all 0.2s;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.3px;
+    color: var(--sidebar-item-text);
+    cursor: pointer;
+  }
+
+  .sidebar-item:hover {
+    background: var(--sidebar-item-hover-bg);
+    color: var(--sidebar-item-hover-text);
+  }
+
+  .sidebar-item.active {
+    background: var(--sidebar-item-active-bg);
+    color: var(--sidebar-item-active-text);
+    border: 1px solid var(--sidebar-item-active-border);
+    box-shadow: var(--sidebar-item-active-shadow);
+  }
+}
+
+@layer utilities {
+  .text-gradient-blue {
+    background: linear-gradient(135deg, #00d4ff, #00ffea);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #ffd700, #ffb347);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-red {
+    background: linear-gradient(135deg, #ff0040, #ff6b6b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-dark-primary {
+    background: var(--bg-primary);
+  }
+
+  .bg-dark-secondary {
+    background: var(--bg-secondary);
+  }
+
+  .bg-dark-card {
+    background: var(--bg-card);
+  }
+
+  .text-theme-primary {
+    color: var(--text-primary);
+  }
+
+  .text-theme-secondary {
+    color: var(--text-secondary);
+  }
+
+  .text-theme-muted {
+    color: var(--text-muted);
+  }
+
+  .border-theme {
+    border-color: var(--border-color);
+  }
+
+  .bg-theme-card {
+    background: var(--bg-card);
+  }
+
+  .bg-theme-input {
+    background: var(--bg-input);
+  }
+
+  /* ── Light theme adaptive helpers ── */
+  :root .adaptive-text {
+    color: var(--text-primary);
+  }
+  :root .adaptive-text-muted {
+    color: var(--text-muted);
+  }
+  .dark .adaptive-text {
+    color: #ffffff;
+  }
+  .dark .adaptive-text-muted {
+    color: rgba(255,255,255,0.4);
+  }
+
+  /*
+   * Admin area light-mode fix:
+   * Tailwind's text-white resolves to color: rgb(255 255 255 / <opacity>).
+   * In light mode we redirect all white-based text inside .admin-area to use
+   * the theme text colors by overriding the underlying RGB components.
+   */
+  :root .admin-area {
+    --tw-white-rgb: 17, 24, 39;       /* same as --text-primary #111827 */
+  }
+  .dark .admin-area {
+    --tw-white-rgb: 255, 255, 255;
+  }
+  /* Tailwind's `text-white` and `text-white/N` both use `color: rgb(255 255 255 / ...)` */
+  :root .admin-area .text-white {
+    color: var(--text-primary) !important;
+  }
+  :root .admin-area [class*="text-white\\/"] {
+    color: var(--text-secondary) !important;
+  }
+  :root .admin-area [class*="hover\\:text-white"]:hover {
+    color: var(--text-primary) !important;
+  }
+  :root .admin-area [class*="bg-white\\/"] {
+    background-color: var(--bg-hover) !important;
+  }
+  :root .admin-area [class*="hover\\:bg-white\\/"] {
+    background-color: transparent !important;
+  }
+  :root .admin-area [class*="hover\\:bg-white\\/"]:hover {
+    background-color: var(--bg-hover) !important;
+  }
+  :root .admin-area [class*="border-white\\/"] {
+    border-color: var(--border-color) !important;
+  }
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes blinkDot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
